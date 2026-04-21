@@ -1,44 +1,52 @@
 import { useState, useEffect } from 'react';
 import type { Medicamento } from '../types';
 
-export const useMedicamentos = () => {
-  const [medicamentos, setMedicamentos] = useState<Medicamento[]>(() => {
-    const saved = localStorage.getItem('medicamentos');
-    if (saved) {
-      try {
-        return JSON.parse(saved);
-      } catch (e) {
-        return [];
-      }
-    }
+const MEDICAMENTOS_KEY = 'medicamentos';
+const ULTIMA_SESION_KEY = 'ultimaSesion';
+
+const getTodayLocal = () => {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, '0');
+  const day = String(now.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
+
+const loadInitialMedicamentos = (): Medicamento[] => {
+  const saved = localStorage.getItem(MEDICAMENTOS_KEY);
+  const today = getTodayLocal();
+  const ultimaSesion = localStorage.getItem(ULTIMA_SESION_KEY);
+
+  if (!saved) {
+    localStorage.setItem(ULTIMA_SESION_KEY, today);
     return [];
-  });
+  }
 
-  // Efecto inicial: verificar cambio de día
-  useEffect(() => {
-    const hoy = new Date().toISOString().split('T')[0];
-    const ultimaSesion = localStorage.getItem('ultimaSesion');
+  try {
+    const parsed = JSON.parse(saved) as Medicamento[];
 
-    // Si la última sesión no es hoy, entonces cambiamos de día y reiniciamos
-    if (ultimaSesion !== hoy) {
-      setMedicamentos(prev => {
-        const reiniciados = prev.map(med => ({
-          ...med,
-          completadoHoy: false
-        }));
-        // Solo guardamos si realmente hubo medicamentos modificados
-        if (prev.length > 0) {
-          localStorage.setItem('medicamentos', JSON.stringify(reiniciados));
-        }
-        return reiniciados;
-      });
-      localStorage.setItem('ultimaSesion', hoy);
+    if (ultimaSesion !== today) {
+      const reiniciados = parsed.map((med) => ({
+        ...med,
+        completadoHoy: false,
+      }));
+      localStorage.setItem(ULTIMA_SESION_KEY, today);
+      return reiniciados;
     }
-  }, []); // Solo al montar
+
+    return parsed;
+  } catch {
+    localStorage.setItem(ULTIMA_SESION_KEY, today);
+    return [];
+  }
+};
+
+export const useMedicamentos = () => {
+  const [medicamentos, setMedicamentos] = useState<Medicamento[]>(loadInitialMedicamentos);
 
   // Persistir cambios
   useEffect(() => {
-    localStorage.setItem('medicamentos', JSON.stringify(medicamentos));
+    localStorage.setItem(MEDICAMENTOS_KEY, JSON.stringify(medicamentos));
   }, [medicamentos]);
 
   const agregarMedicamento = (nombre: string, hora: string) => {
@@ -61,7 +69,7 @@ export const useMedicamentos = () => {
   };
 
   const registrarToma = (id: string) => {
-    const hoy = new Date().toISOString().split('T')[0];
+    const hoy = getTodayLocal();
     setMedicamentos(prev => prev.map(med => {
       if (med.id === id) {
         const completadoHoy = !med.completadoHoy;
