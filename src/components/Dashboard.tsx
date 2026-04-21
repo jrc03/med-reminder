@@ -26,9 +26,9 @@ export const Dashboard = () => {
       </header>
 
       {hasMeds && (
-        <div style={{ marginBottom: '2rem', textAlign: 'center' }}>
-          <div style={{ background: 'var(--bg-secondary)', borderRadius: '99px', padding: '0.5rem 1.25rem', display: 'inline-block', border: '1px solid var(--card-border)', boxShadow: '0 2px 4px rgba(0,0,0,0.02)' }}>
-            <span style={{ fontWeight: 600, color: progress === 100 ? 'var(--color-green)' : 'var(--text-bold)' }}>
+        <div className="progress-wrap">
+          <div className="progress-pill">
+            <span className={`progress-text ${progress === 100 ? 'is-complete' : ''}`}>
               Progreso de hoy: {completedCount} de {medicamentos.length} ({progress}%)
             </span>
           </div>
@@ -44,7 +44,7 @@ export const Dashboard = () => {
           onCancel={() => setIsAdding(false)} 
         />
       ) : (
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem' }}>
+        <div className="add-wrap">
           <button className="btn-primary" onClick={() => setIsAdding(true)}>
             + Agregar Medicamento
           </button>
@@ -54,12 +54,12 @@ export const Dashboard = () => {
       <div className="medication-list">
         {medicamentos.length === 0 ? (
           <div className="card empty-state fade-in">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" strokeWidth="1" style={{ marginBottom: '1rem', opacity: 0.5 }}>
+            <svg className="empty-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" strokeWidth="1">
               <rect x="2" y="6" width="20" height="12" rx="2" ry="2"></rect>
               <path d="M12 6v12M8 12h8"></path>
             </svg>
             <h3>No hay medicamentos registrados</h3>
-            <p style={{ marginTop: '0.5rem', fontSize: '0.9rem' }}>Agrega tu primer medicamento usando el botón superior.</p>
+            <p className="empty-text">Agrega tu primer medicamento usando el botón superior.</p>
           </div>
         ) : (
           medicamentos.map(med => (

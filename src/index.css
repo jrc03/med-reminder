@@ -100,6 +100,17 @@ button:active {
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
 }
 
+.btn-secondary {
+  background: var(--bg-color);
+  color: var(--text-main);
+  border: 1px solid var(--card-border);
+  padding: 0.75rem 1.25rem;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-secondary);
+}
+
 .btn-success {
   background-color: var(--color-green);
   color: white;
@@ -153,6 +164,16 @@ button:active {
   margin-bottom: 1rem;
 }
 
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.form-submit-btn {
+  flex: 1;
+}
+
 label {
   font-size: 0.9rem;
   color: var(--text-bold);
@@ -182,6 +203,35 @@ input:focus {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+}
+
+.progress-wrap {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.progress-pill {
+  background: var(--bg-secondary);
+  border-radius: 99px;
+  padding: 0.5rem 1.25rem;
+  display: inline-block;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.progress-text {
+  font-weight: 600;
+  color: var(--text-bold);
+}
+
+.progress-text.is-complete {
+  color: var(--color-green);
+}
+
+.add-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
 }
 
 /* Medication Card */
@@ -250,4 +300,14 @@ input:focus {
 .empty-state h3 {
   margin-top: 1rem;
   margin-bottom: 0.5rem;
+}
+
+.empty-icon {
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.empty-text {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
 }

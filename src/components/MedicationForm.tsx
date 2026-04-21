@@ -46,18 +46,14 @@ export const MedicationForm = ({ onAdd, onCancel }: MedicationFormProps) => {
         </div>
       </div>
       
-      <div style={{ display: 'flex', gap: '1rem', marginTop: '1rem' }}>
-        <button type="submit" className="btn-primary" style={{ flex: 1 }}>
+      <div className="form-actions">
+        <button type="submit" className="btn-primary form-submit-btn">
           Guardar Medicamento
         </button>
         <button 
           type="button" 
           onClick={onCancel}
-          style={{ 
-            background: 'var(--bg-color)', 
-            color: 'var(--text-main)', 
-            border: '1px solid var(--card-border)'
-          }}
+          className="btn-secondary"
         >
           Cancelar
         </button>
